@@ -1,0 +1,9 @@
+slprj/
+*.slxc
+*.asv
+*.autosave
+__pycache__/
+Real_Audio_Validation/
+.DS_Store
+Thumbs.db
+HotspotSecrets.h

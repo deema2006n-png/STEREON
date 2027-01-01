@@ -1,0 +1,2 @@
+Fonts embedded in play_the_logic.html: Rajdhani (Indian Type Foundry) and IBM Plex Mono (IBM),
+both under the SIL Open Font License 1.1 (https://openfontlicense.org). Bundled via @fontsource.

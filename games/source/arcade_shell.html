@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#05080a">
+<title>BEAT STEREON · Drone Arcade</title>
+<style>/*FONTS*/</style>
+<style>/*CSS*/</style>
+</head>
+<body>
+<canvas id="menuBg"></canvas>
+
+<section class="scr scroll on" id="menu">
+  <div class="mtop"><button class="pill" id="mBack">◀ BACK</button><button class="pill" id="mMute">♪ ON</button></div>
+  <div class="brand"><div class="k">STEREON · DRONE ARCADE</div><h1>BEAT<b>STEREON</b></h1>
+    <p>Fly your drone, grab the data packets, and don't let STEREON's state machine count <b style="color:var(--red)">3 HITs in a row</b>.</p></div>
+  <div class="modes">
+    <button class="mode sim sel" id="mSim"><i>SIMULATED INPUTS</i><b>OFFLINE SIMULATION</b><span>Works anywhere. A labelled distance model makes the score; the <b>verified 42-gate netlist</b> decides HIT and ALERT.</span></button>
+    <button class="mode real" id="mReal" disabled><i>REAL MICROPHONES</i><b>REAL DEVICE</b><span>Your phone plays the real drone recording; louder when you fly closer. The <b>real STEREON</b> listens and decides.</span><div class="st" id="realSt">checking for STEREON…</div></button>
+  </div>
+  <div class="levels" id="lvls"></div>
+  <button class="go" id="go">▶ FLY<small id="goSub"></small></button>
+  <div class="howto"><div><b>DRAG</b>touch or mouse: the drone follows your finger</div><div><b>GRAB</b>packets: closer to STEREON = more points</div><div><b>ESCAPE</b>leave the red ring before the 3rd clock tick</div></div>
+  <p class="foot"><b>SIMULATED:</b> the drone, its flight and the motor cut. No real drone is controlled. Keyboard: WASD / arrow keys · Space = boost.</p>
+</section>
+
+<section class="scr" id="game">
+  <div class="gwrap">
+    <div class="hudtop"><button class="x" id="gX">✕</button><span class="badge" id="gBadge">SIMULATED INPUTS</span><span class="sp"></span>
+      <div class="v"><small>PACKETS</small><b id="hP">0/0</b></div><div class="v"><small>SCORE</small><b id="hS">0</b></div><div class="v"><small>TIME</small><b id="hT">60</b></div><button class="x" id="gMute">♪</button></div>
+    <div class="arena" id="arena"><canvas id="cv"></canvas><div class="callout" id="call"></div><div class="tip" id="tip"></div><div class="count" id="cnt"></div></div>
+    <div class="fsm" id="fsm">
+      <h4><span id="fsmT">ALERT FSM · VERIFIED NETLIST</span><span class="clk">CLK <i id="clkI"></i></span></h4>
+      <div class="states" id="sts"></div>
+      <div class="byte"><small>SCORE<br>BYTE</small><div class="bits" id="bits"></div><b id="kv">–</b></div>
+      <div class="meter"><i id="mI"></i><u style="left:50%"></u><u style="left:60.16%"></u></div>
+      <div class="lamps"><div class="lamp hit" id="lH"><small>HIT ≥154</small><b>0</b></div><div class="lamp low" id="lL"><small>LOW &lt;128</small><b>0</b></div>
+        <div class="lamp" id="lC"><small>IN A ROW</small><div class="dots"><i></i><i></i><i></i></div></div><div class="lamp al" id="lA"><small>ALERT</small><b>0</b></div></div>
+      <div class="why" id="why">Each clock tick, STEREON scores what it hears.</div>
+      <div class="note" id="fnote"></div>
+    </div>
+  </div>
+</section>
+
+<div class="ovl" id="ovl"></div>
+<div class="toast" id="toast"></div>
+<!--SCRIPTS-->
+</body>
+</html>

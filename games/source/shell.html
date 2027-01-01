@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b0f0a">
+<title>STEREON · PLAY THE LOGIC</title>
+<style>/*FONTS*/</style>
+<style>/*CSS*/</style>
+</head>
+<body>
+<div class="scan"></div>
+<div class="top"><button id="home">⌂ MENU</button><span class="t" id="topT">STEREON · PLAY THE LOGIC</span><span class="sc" id="topS"></span><button id="mute">♪ ON</button></div>
+
+<section class="screen on scroll" id="title">
+  <canvas id="bgc"></canvas>
+  <span class="chipbadge"><i></i>STEREON · 1 · BUILD IT</span>
+  <h1 class="logo"><span>PLAY THE</span><b>LOGIC</b></h1>
+  <div class="gates-row" id="gatesRow"></div>
+  <div class="tagl">BUILD IT · CLOCK IT · BREAK IT · FIX IT</div>
+  <button class="bigplay" id="playBtn">▶ PLAY<small id="playSub"></small></button>
+  <div class="picksh">QUICK CHALLENGES · NO UNLOCK NEEDED</div><div class="picks" id="picks"></div>
+  <div class="row2"><button class="btn" id="mapBtn">WORLDS</button><button class="btn amb" id="lbBtn">HALL OF FAME</button><button class="btn sig" id="aboutBtn">WHAT'S REAL?</button></div>
+  <div class="statchips" id="tStars"></div>
+  <div class="legend"><span><i style="color:var(--g)">VERIFIED CHIP SIMULATION</i> · the verified netlists, gate by gate</span><span><i style="color:var(--sig)">SANDBOX</i> · teaching circuits</span><span><i style="color:var(--vio)">MEASURED DATA</i> · our synthesis &amp; fault results</span></div>
+</section>
+
+<section class="screen scroll" id="map">
+  <div class="hdr"><button class="back" id="mBack">◀</button><h2>WORLDS</h2><p>from one gate to a whole chip</p></div>
+  <div class="mapwrap"><svg class="trace" id="trace"></svg><div class="worlds" id="worlds"></div></div>
+</section>
+
+<section class="screen scroll" id="world">
+  <div class="hdr"><button class="back" id="wBack">◀</button><div class="wbanner" id="wHdr" style="flex:1"></div></div>
+  <div class="levels" id="wLevels"></div>
+</section>
+
+<section class="screen" id="level">
+  <div class="goal" id="lvlGoal"></div>
+  <div class="stage" id="lvlStage"></div>
+</section>
+
+<section class="screen scroll" id="board">
+  <div class="hdr"><button class="back" id="bBack">◀</button><h2>HALL OF FAME</h2><p>scores on this device</p></div>
+  <div class="podium" id="podium"></div>
+  <table class="lb" id="lbT"></table>
+  <div class="myrun"><div class="big"><span>YOUR RUN</span><b id="lbMy"></b></div>
+    <input class="nm" id="lbName" maxlength="12" placeholder="TYPE YOUR NAME" autocomplete="off">
+    <div class="row2" style="grid-template-columns:2fr 1fr;width:100%"><button class="btn fill" id="lbSave">SAVE TO HALL OF FAME</button><button class="btn red" id="lbNew">NEXT PLAYER</button></div></div>
+  <button class="btn red" id="lbClear" style="align-self:center;margin-top:10px;font-size:14px;padding:10px 16px">CLEAR HALL OF FAME</button>
+  <div class="sect">ACHIEVEMENTS</div>
+  <div class="achs" id="achs"></div>
+</section>
+
+<div class="ovl" id="ovl"></div>
+<div class="ovl" id="infoO" onclick="this.classList.remove('on')"></div>
+<div class="ovl" id="aboutO" onclick="this.classList.remove('on')"><div class="card" style="text-align:left;--w:var(--sig)">
+  <h3 style="text-align:center">WHAT'S REAL?</h3>
+  <div class="lesson"><b>VERIFIED CHIP SIMULATION</b>: State Master, Binary Rush (live chip), Chip Doctor and the last Gate Builder level simulate, gate by gate in your browser, the same verified netlists as the Digital Logic Lab: <b>42 gates + 5 flip-flops</b> (Gray-coded, proven equivalent to the firmware rule), plus its parity (71 gates, 6 FF) and TMR (71 gates, 11 FF) versions.</div>
+  <div class="lesson"><b style="color:var(--sig)">SANDBOX</b>: Gate Builder levels 1–7 are small teaching circuits.</div>
+  <div class="lesson"><b style="color:var(--vio)">MEASURED</b>: Circuit Architect uses our measured gate counts, depths, toggle counts and exhaustive upset analysis for the designs we actually built.</div>
+  <div class="lesson">The score bytes here are chosen by you. On the real device they come from the TinyML model listening through two microphones. No real drone is controlled, and nothing here runs on physical hardware: it is a gate-level emulation, not an FPGA.</div>
+  <button class="btn fill" style="width:100%;margin-top:14px">GOT IT</button></div></div>
+<div class="toast" id="toast"></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="gfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26332a"/><stop offset="1" stop-color="#0e1510"/></linearGradient>
+  <linearGradient id="gfillOn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d6a2a"/><stop offset="1" stop-color="#16290f"/></linearGradient>
+  <radialGradient id="bulbOn" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fffbe6"/><stop offset=".45" stop-color="#ffd45e"/><stop offset="1" stop-color="#e08a10"/></radialGradient>
+  <radialGradient id="bulbOff" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#2f3a31"/><stop offset="1" stop-color="#101712"/></radialGradient>
+</defs></svg>
+<div class="dim-bg" id="dimbg"></div>
+<div class="picker" id="picker"></div>
+<canvas id="fx"></canvas>
+<!--SCRIPTS-->
+</body>
+</html>
